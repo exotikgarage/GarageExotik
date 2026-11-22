@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment — Exotik Garage</title>
+  <meta name="description" content="Book your vehicle in at Exotik Garage. Choose your service, drop your vehicle off or select a precise appointment time.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="apple-touch-icon" href="assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="en" href="appointment.html">
+  <link rel="alternate" hreflang="fr" href="fr/rendez-vous.html">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Exotik Garage — home">
+        <img src="assets/logo-mark.png" alt="Exotik Garage" class="brand-logo brand-mark" onerror="this.parentElement.classList.add('no-logo')">
+        <span class="brand-text">EXOTIK GARAGE</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="contact.html">Contact</a>
+        <a href="appointment.html" class="btn btn-outline btn-sm active" aria-current="page">Book Appointment</a>
+        <span class="lang-switch"><span class="lang-current" aria-current="true">EN</span><a href="fr/rendez-vous.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a></span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Appointments</p>
+        <h1 class="reveal">Book your vehicle in.</h1>
+        <p class="page-lead reveal">Tell us what your vehicle needs and how you would like to bring it in. We'll review your request and confirm your booking.</p>
+      </div>
+    </section>
+
+    <section class="section booking-section">
+      <div class="container booking-grid">
+
+        <form class="booking-form" id="booking-form" novalidate>
+
+          <!-- STEP 1: SERVICE -->
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">01</span>Service Required</legend>
+
+            <div class="field" data-group="services">
+              <span class="label">Select one or more services *</span>
+              <div class="chip-group">
+                <label class="chip"><input type="checkbox" name="services" value="Advanced Diagnostics"><span>Advanced Diagnostics</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Preventive Maintenance"><span>Maintenance / Oil Service</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Engine Services"><span>Engine</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Transmission Repairs"><span>Transmission</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Brakes"><span>Brakes</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Suspension & Steering"><span>Suspension &amp; Steering</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Mechanical Repairs"><span>Mechanical Repairs</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Pre-purchase Inspection"><span>Pre-purchase Inspection</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Other / Not sure"><span>Other / Not sure</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="issue">Describe the issue or request</label>
+              <textarea id="issue" name="issue" rows="4" placeholder="Symptoms, warning lights, noises, when it happens, last service…"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- STEP 2: VEHICLE -->
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">02</span>Your Vehicle</legend>
+
+            <div class="form-row form-row-3">
+              <div class="field">
+                <label for="make">Make *</label>
+                <select id="make" name="make" required>
+                  <option value="" disabled selected>Select make</option>
+                  <optgroup label="German">
+                    <option>Audi</option><option>BMW</option><option>Mercedes-Benz</option><option>Porsche</option><option>Volkswagen</option>
+                  </optgroup>
+                  <optgroup label="Italian">
+                    <option>Alfa Romeo</option><option>Maserati</option>
+                  </optgroup>
+                  <optgroup label="American">
+                    <option>Cadillac</option><option>Chevrolet</option><option>Dodge</option><option>GMC</option>
+                  </optgroup>
+                  <optgroup label="Other">
+                    <option value="Other">Other make</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="field">
+                <label for="model">Model *</label>
+                <input id="model" name="model" type="text" placeholder="e.g. M340i, GLE 450, Q5" required>
+              </div>
+              <div class="field">
+                <label for="year">Year *</label>
+                <select id="year" name="year" required>
+                  <option value="" disabled selected>Year</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="other-make-field" hidden>
+              <label for="other-make">Please specify make *</label>
+              <input id="other-make" name="otherMake" type="text" disabled required>
+            </div>
+
+            <div class="form-row form-row-3">
+              <div class="field">
+                <label for="mileage">Mileage / Km</label>
+                <input id="mileage" name="mileage" type="text" inputmode="numeric" placeholder="e.g. 85,000 km">
+              </div>
+              <div class="field">
+                <label for="plate">Licence Plate</label>
+                <input id="plate" name="plate" type="text">
+              </div>
+              <div class="field">
+                <label for="vin">VIN <span class="optional">(optional)</span></label>
+                <input id="vin" name="vin" type="text" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}" placeholder="17 characters">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3: ARRIVAL & TIME -->
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">03</span>Drop-off &amp; Time</legend>
+
+            <div class="field" data-group="arrival">
+              <span class="label">How would you like to bring your vehicle in? *</span>
+              <div class="choice-cards">
+                <label class="choice-card">
+                  <input type="radio" name="arrival" value="dropoff" required>
+                  <span class="choice-body">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3a5 5 0 0 0-4.6 7L3 16.4V21h4.6v-2h2v-2h2l1.4-1.4A5 5 0 1 0 14 3z"/><circle cx="15.5" cy="8.5" r="1.3"/></svg>
+                    <strong>Drop off my vehicle</strong>
+                    <small>Leave it with us during a drop-off window. We'll contact you when it's ready.</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="arrival" value="scheduled" required>
+                  <span class="choice-body">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <strong>Bring it at a precise time</strong>
+                    <small>Choose an exact appointment time. Ideal for shorter services.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="date">Preferred Date *</label>
+              <input id="date" name="date" type="date" required>
+              <small class="hint" id="date-hint">Monday – Friday 8:00 – 18:00 · Saturday 9:00 – 14:00 · Closed Sunday</small>
+            </div>
+
+            <!-- Drop-off options -->
+            <div class="conditional" id="dropoff-fields" hidden>
+              <fieldset disabled>
+                <div class="field" data-group="dropoffWindow">
+                  <span class="label">Drop-off window *</span>
+                  <div class="slot-grid slot-grid-wide" id="dropoff-windows"></div>
+                </div>
+                <div class="field" data-group="pickup">
+                  <span class="label">When do you need the vehicle back? *</span>
+                  <div class="slot-grid slot-grid-wide">
+                    <label class="slot"><input type="radio" name="pickup" value="Same day if possible" required><span>Same day if possible</span></label>
+                    <label class="slot"><input type="radio" name="pickup" value="Next day is fine" required><span>Next day is fine</span></label>
+                    <label class="slot"><input type="radio" name="pickup" value="Flexible" required><span>I'm flexible</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Precise time options -->
+            <div class="conditional" id="scheduled-fields" hidden>
+              <fieldset disabled>
+                <div class="field" data-group="time">
+                  <span class="label">Appointment time *</span>
+                  <div class="slot-grid" id="time-slots">
+                    <p class="slot-empty">Select a date to see available times.</p>
+                  </div>
+                </div>
+                <div class="field" data-group="waiting">
+                  <span class="label">Will you wait at the garage? *</span>
+                  <div class="slot-grid slot-grid-wide">
+                    <label class="slot"><input type="radio" name="waiting" value="Yes, I'll wait" required><span>Yes, I'll wait</span></label>
+                    <label class="slot"><input type="radio" name="waiting" value="No, I'll leave the vehicle" required><span>No, I'll leave the vehicle</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </fieldset>
+
+          <!-- STEP 4: CONTACT -->
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">04</span>Your Details</legend>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full Name *</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="contact-pref">Preferred Contact</label>
+                <select id="contact-pref" name="contactPref">
+                  <option>Phone call</option>
+                  <option>Text message</option>
+                  <option>Email</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-submit reveal">
+            <p class="form-note">Your booking is a request until confirmed by our team. Final timing may vary depending on workshop availability.</p>
+            <button type="submit" class="btn btn-gold">Send Booking Request</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <!-- Confirmation (shown after submit) -->
+        <div class="booking-confirmation" id="booking-confirmation" hidden tabindex="-1">
+          <span class="confirm-mark" aria-hidden="true"></span>
+          <p class="eyebrow">Request Received</p>
+          <h2>Thank you, <span id="confirm-name"></span>.</h2>
+          <p>Your booking request has been sent. Our team will contact you to confirm your appointment.</p>
+          <dl class="summary" id="booking-summary"></dl>
+          <a href="index.html" class="btn btn-outline">Back to Home</a>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="booking-aside">
+          <div class="aside-card reveal">
+            <h3>How it works</h3>
+            <ol class="aside-steps">
+              <li><strong>Send your request.</strong> Choose your service, vehicle and timing.</li>
+              <li><strong>We confirm.</strong> Our team contacts you to confirm the date and time.</li>
+              <li><strong>Bring your vehicle.</strong> Drop it off or arrive at your appointment time.</li>
+              <li><strong>Approval first.</strong> We explain our findings and no additional work is done without your approval.</li>
+            </ol>
+          </div>
+          <div class="aside-card reveal">
+            <h3>Business Hours</h3>
+            <!-- TODO: confirm hours (keep in sync with HOURS in js/main.js) -->
+            <table class="aside-hours">
+              <tr><td>Mon – Fri</td><td>8:00 – 18:00</td></tr>
+              <tr><td>Saturday</td><td>9:00 – 14:00</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
+            </table>
+          </div>
+          <div class="aside-card reveal">
+            <h3>Prefer to call?</h3>
+            <!-- TODO: replace phone number -->
+            <p><a href="tel:+10000000000" class="aside-phone">[Phone Number]</a></p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand" aria-label="Exotik Garage — home">
+        <img src="assets/logo.png" alt="Exotik Garage" class="brand-logo footer-logo" onerror="this.parentElement.classList.add('no-logo')">
+        <span class="brand-text">EXOTIK GARAGE</span>
+      </a>
+      <p class="footer-slogan">Precision Meets Performance.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="contact.html">Contact</a>
+        <a href="appointment.html">Appointments</a>
+      </nav>
+      <p class="copyright">© <span class="year"></span> Exotik Garage. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

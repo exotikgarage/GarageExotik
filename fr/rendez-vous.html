@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prendre rendez-vous — Exotik Garage</title>
+  <meta name="description" content="Prenez rendez-vous chez Exotik Garage. Choisissez votre service, déposez votre véhicule ou réservez une heure précise.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/png" href="../assets/logo-mark.png">
+  <link rel="apple-touch-icon" href="../assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="en" href="../appointment.html">
+  <link rel="alternate" hreflang="fr" href="rendez-vous.html">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Exotik Garage — accueil">
+        <img src="../assets/logo-mark.png" alt="Exotik Garage" class="brand-logo brand-mark" onerror="this.parentElement.classList.add('no-logo')">
+        <span class="brand-text">EXOTIK GARAGE</span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav">
+        <a href="index.html">Accueil</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="services.html">Services</a>
+        <a href="vehicules.html">Véhicules</a>
+        <a href="contact.html">Contact</a>
+        <a href="rendez-vous.html" class="btn btn-outline btn-sm active" aria-current="page">Prendre rendez-vous</a>
+        <span class="lang-switch"><a href="../appointment.html" hreflang="en" lang="en" aria-label="English version">EN</a><span class="lang-current" aria-current="true">FR</span></span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Rendez-vous</p>
+        <h1 class="reveal">Confiez-nous votre véhicule.</h1>
+        <p class="page-lead reveal">Indiquez-nous les besoins de votre véhicule et la façon dont vous souhaitez l'amener. Nous examinerons votre demande et confirmerons votre rendez-vous.</p>
+      </div>
+    </section>
+
+    <section class="section booking-section">
+      <div class="container booking-grid">
+
+        <form class="booking-form" id="booking-form" novalidate>
+
+          <!-- ÉTAPE 1 : SERVICE -->
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">01</span>Service requis</legend>
+
+            <div class="field" data-group="services">
+              <span class="label">Sélectionnez un ou plusieurs services *</span>
+              <div class="chip-group">
+                <label class="chip"><input type="checkbox" name="services" value="Diagnostic avancé"><span>Diagnostic avancé</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Entretien préventif"><span>Entretien / vidange d'huile</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Services moteur"><span>Moteur</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Réparation de transmission"><span>Transmission</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Freins"><span>Freins</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Suspension et direction"><span>Suspension et direction</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Réparations mécaniques"><span>Réparations mécaniques</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Inspection avant achat"><span>Inspection avant achat</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="Autre / je ne sais pas"><span>Autre / je ne sais pas</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="issue">Décrivez le problème ou la demande</label>
+              <textarea id="issue" name="issue" rows="4" placeholder="Symptômes, témoins lumineux, bruits, quand cela se produit, dernier entretien…"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- ÉTAPE 2 : VÉHICULE -->
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">02</span>Votre véhicule</legend>
+
+            <div class="form-row form-row-3">
+              <div class="field">
+                <label for="make">Marque *</label>
+                <select id="make" name="make" required>
+                  <option value="" disabled selected>Choisir la marque</option>
+                  <optgroup label="Allemandes">
+                    <option>Audi</option><option>BMW</option><option>Mercedes-Benz</option><option>Porsche</option><option>Volkswagen</option>
+                  </optgroup>
+                  <optgroup label="Italiennes">
+                    <option>Alfa Romeo</option><option>Maserati</option>
+                  </optgroup>
+                  <optgroup label="Américaines">
+                    <option>Cadillac</option><option>Chevrolet</option><option>Dodge</option><option>GMC</option>
+                  </optgroup>
+                  <optgroup label="Autre">
+                    <option value="Other">Autre marque</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="field">
+                <label for="model">Modèle *</label>
+                <input id="model" name="model" type="text" placeholder="ex. M340i, GLE 450, Q5" required>
+              </div>
+              <div class="field">
+                <label for="year">Année *</label>
+                <select id="year" name="year" required>
+                  <option value="" disabled selected>Année</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="other-make-field" hidden>
+              <label for="other-make">Précisez la marque *</label>
+              <input id="other-make" name="otherMake" type="text" disabled required>
+            </div>
+
+            <div class="form-row form-row-3">
+              <div class="field">
+                <label for="mileage">Kilométrage</label>
+                <input id="mileage" name="mileage" type="text" inputmode="numeric" placeholder="ex. 85 000 km">
+              </div>
+              <div class="field">
+                <label for="plate">Plaque d'immatriculation</label>
+                <input id="plate" name="plate" type="text">
+              </div>
+              <div class="field">
+                <label for="vin">NIV <span class="optional">(facultatif)</span></label>
+                <input id="vin" name="vin" type="text" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}" placeholder="17 caractères">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ÉTAPE 3 : DÉPÔT ET HEURE -->
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">03</span>Dépôt et heure</legend>
+
+            <div class="field" data-group="arrival">
+              <span class="label">Comment souhaitez-vous amener votre véhicule? *</span>
+              <div class="choice-cards">
+                <label class="choice-card">
+                  <input type="radio" name="arrival" value="dropoff" required>
+                  <span class="choice-body">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3a5 5 0 0 0-4.6 7L3 16.4V21h4.6v-2h2v-2h2l1.4-1.4A5 5 0 1 0 14 3z"/><circle cx="15.5" cy="8.5" r="1.3"/></svg>
+                    <strong>Déposer mon véhicule</strong>
+                    <small>Laissez-le-nous pendant une plage de dépôt. Nous vous contacterons lorsqu'il sera prêt.</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="arrival" value="scheduled" required>
+                  <span class="choice-body">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <strong>L'amener à une heure précise</strong>
+                    <small>Choisissez une heure de rendez-vous exacte. Idéal pour les services plus courts.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="date">Date souhaitée *</label>
+              <input id="date" name="date" type="date" required>
+              <small class="hint" id="date-hint">Lundi au vendredi 8 h – 18 h · Samedi 9 h – 14 h · Fermé le dimanche</small>
+            </div>
+
+            <!-- Options de dépôt -->
+            <div class="conditional" id="dropoff-fields" hidden>
+              <fieldset disabled>
+                <div class="field" data-group="dropoffWindow">
+                  <span class="label">Plage de dépôt *</span>
+                  <div class="slot-grid slot-grid-wide" id="dropoff-windows"></div>
+                </div>
+                <div class="field" data-group="pickup">
+                  <span class="label">Quand avez-vous besoin de récupérer le véhicule? *</span>
+                  <div class="slot-grid slot-grid-wide">
+                    <label class="slot"><input type="radio" name="pickup" value="Le jour même si possible" required><span>Le jour même si possible</span></label>
+                    <label class="slot"><input type="radio" name="pickup" value="Le lendemain me convient" required><span>Le lendemain me convient</span></label>
+                    <label class="slot"><input type="radio" name="pickup" value="Flexible" required><span>Je suis flexible</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Options d'heure précise -->
+            <div class="conditional" id="scheduled-fields" hidden>
+              <fieldset disabled>
+                <div class="field" data-group="time">
+                  <span class="label">Heure du rendez-vous *</span>
+                  <div class="slot-grid" id="time-slots">
+                    <p class="slot-empty">Choisissez une date pour voir les heures disponibles.</p>
+                  </div>
+                </div>
+                <div class="field" data-group="waiting">
+                  <span class="label">Attendrez-vous sur place? *</span>
+                  <div class="slot-grid slot-grid-wide">
+                    <label class="slot"><input type="radio" name="waiting" value="Oui, j'attendrai" required><span>Oui, j'attendrai</span></label>
+                    <label class="slot"><input type="radio" name="waiting" value="Non, je laisserai le véhicule" required><span>Non, je laisserai le véhicule</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </fieldset>
+
+          <!-- ÉTAPE 4 : COORDONNÉES -->
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">04</span>Vos coordonnées</legend>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Nom complet *</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Téléphone *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Courriel *</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="contact-pref">Mode de communication préféré</label>
+                <select id="contact-pref" name="contactPref">
+                  <option>Appel téléphonique</option>
+                  <option>Message texte</option>
+                  <option>Courriel</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-submit reveal">
+            <p class="form-note">Votre réservation demeure une demande jusqu'à sa confirmation par notre équipe. L'horaire final peut varier selon les disponibilités de l'atelier.</p>
+            <button type="submit" class="btn btn-gold">Envoyer la demande</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <!-- Confirmation (affichée après l'envoi) -->
+        <div class="booking-confirmation" id="booking-confirmation" hidden tabindex="-1">
+          <span class="confirm-mark" aria-hidden="true"></span>
+          <p class="eyebrow">Demande reçue</p>
+          <h2>Merci, <span id="confirm-name"></span>.</h2>
+          <p>Votre demande de rendez-vous a été envoyée. Notre équipe communiquera avec vous pour confirmer votre rendez-vous.</p>
+          <dl class="summary" id="booking-summary"></dl>
+          <a href="index.html" class="btn btn-outline">Retour à l'accueil</a>
+        </div>
+
+        <!-- Barre latérale -->
+        <aside class="booking-aside">
+          <div class="aside-card reveal">
+            <h3>Comment ça fonctionne</h3>
+            <ol class="aside-steps">
+              <li><strong>Envoyez votre demande.</strong> Choisissez votre service, votre véhicule et l'horaire.</li>
+              <li><strong>Nous confirmons.</strong> Notre équipe communique avec vous pour confirmer la date et l'heure.</li>
+              <li><strong>Amenez votre véhicule.</strong> Déposez-le ou présentez-vous à l'heure de votre rendez-vous.</li>
+              <li><strong>Votre approbation d'abord.</strong> Nous vous expliquons nos constats et aucun travail supplémentaire n'est effectué sans votre accord.</li>
+            </ol>
+          </div>
+          <div class="aside-card reveal">
+            <h3>Heures d'ouverture</h3>
+            <!-- TODO: confirmer les heures (et mettre à jour HOURS dans js/main.js) -->
+            <table class="aside-hours">
+              <tr><td>Lun – ven</td><td>8 h – 18 h</td></tr>
+              <tr><td>Samedi</td><td>9 h – 14 h</td></tr>
+              <tr><td>Dimanche</td><td>Fermé</td></tr>
+            </table>
+          </div>
+          <div class="aside-card reveal">
+            <h3>Vous préférez appeler?</h3>
+            <!-- TODO: remplacer le numéro de téléphone -->
+            <p><a href="tel:+10000000000" class="aside-phone">[Numéro de téléphone]</a></p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand" aria-label="Exotik Garage — accueil">
+        <img src="../assets/logo.png" alt="Exotik Garage" class="brand-logo footer-logo" onerror="this.parentElement.classList.add('no-logo')">
+        <span class="brand-text">EXOTIK GARAGE</span>
+      </a>
+      <p class="footer-slogan">La précision au service de la performance.</p>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="a-propos.html">À propos</a>
+        <a href="services.html">Services</a>
+        <a href="vehicules.html">Véhicules</a>
+        <a href="contact.html">Contact</a>
+        <a href="rendez-vous.html">Rendez-vous</a>
+      </nav>
+      <p class="copyright">© <span class="year"></span> Exotik Garage. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
