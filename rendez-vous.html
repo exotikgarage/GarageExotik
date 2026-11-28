@@ -6,14 +6,14 @@
   <title>Prendre rendez-vous — Exotik Garage</title>
   <meta name="description" content="Prenez rendez-vous chez Exotik Garage. Choisissez votre service, déposez votre véhicule ou réservez une heure précise.">
   <meta name="theme-color" content="#050505">
-  <link rel="icon" type="image/png" href="../assets/logo-mark.png">
-  <link rel="apple-touch-icon" href="../assets/logo-mark.png">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="apple-touch-icon" href="assets/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="alternate" hreflang="en" href="../appointment.html">
+  <link rel="alternate" hreflang="en" href="en/appointment.html">
   <link rel="alternate" hreflang="fr" href="rendez-vous.html">
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="Exotik Garage — accueil">
-        <img src="../assets/logo-mark.png" alt="Exotik Garage" class="brand-logo brand-mark" onerror="this.parentElement.classList.add('no-logo')">
+        <img src="assets/logo-mark.png" alt="Exotik Garage" class="brand-logo brand-mark" onerror="this.parentElement.classList.add('no-logo')">
         <span class="brand-text">EXOTIK GARAGE</span>
       </a>
       <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
@@ -32,7 +32,7 @@
         <a href="vehicules.html">Véhicules</a>
         <a href="contact.html">Contact</a>
         <a href="rendez-vous.html" class="btn btn-outline btn-sm active" aria-current="page">Prendre rendez-vous</a>
-        <span class="lang-switch"><a href="../appointment.html" hreflang="en" lang="en" aria-label="English version">EN</a><span class="lang-current" aria-current="true">FR</span></span>
+        <span class="lang-switch"><a href="en/appointment.html" hreflang="en" lang="en" aria-label="English version">EN</a><span class="lang-current" aria-current="true">FR</span></span>
       </nav>
     </div>
   </header>
@@ -158,9 +158,10 @@
               </div>
             </div>
 
-            <div class="field">
-              <label for="date">Date souhaitée *</label>
-              <input id="date" name="date" type="date" required>
+            <div class="field" data-group="date">
+              <span class="label" id="date-label">Date souhaitée *</span>
+              <input type="hidden" id="date" name="date">
+              <div class="calendar" id="calendar" role="group" aria-labelledby="date-label"></div>
               <small class="hint" id="date-hint">Lundi au vendredi 8 h – 18 h · Samedi 9 h – 14 h · Fermé le dimanche</small>
             </div>
 
@@ -283,7 +284,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="index.html" class="brand" aria-label="Exotik Garage — accueil">
-        <img src="../assets/logo.png" alt="Exotik Garage" class="brand-logo footer-logo" onerror="this.parentElement.classList.add('no-logo')">
+        <img src="assets/logo.png" alt="Exotik Garage" class="brand-logo footer-logo" onerror="this.parentElement.classList.add('no-logo')">
         <span class="brand-text">EXOTIK GARAGE</span>
       </a>
       <p class="footer-slogan">La précision au service de la performance.</p>
@@ -298,6 +299,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

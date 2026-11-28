@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Exotik Garage</title>
-  <meta name="description" content="Contactez Exotik Garage : adresse, téléphone, courriel et heures d'ouverture.">
+  <meta name="description" content="Contact Exotik Garage: address, phone, email and business hours.">
   <meta name="theme-color" content="#050505">
   <link rel="icon" type="image/png" href="../assets/logo-mark.png">
   <link rel="apple-touch-icon" href="../assets/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="alternate" hreflang="en" href="../contact.html">
-  <link rel="alternate" hreflang="fr" href="contact.html">
+  <link rel="alternate" hreflang="en" href="contact.html">
+  <link rel="alternate" hreflang="fr" href="../contact.html">
   <link rel="stylesheet" href="../css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -20,19 +20,19 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Exotik Garage — accueil">
+      <a href="index.html" class="brand" aria-label="Exotik Garage — home">
         <img src="../assets/logo-mark.png" alt="Exotik Garage" class="brand-logo brand-mark" onerror="this.parentElement.classList.add('no-logo')">
         <span class="brand-text">EXOTIK GARAGE</span>
       </a>
-      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav">
-        <a href="index.html">Accueil</a>
-        <a href="a-propos.html">À propos</a>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="services.html">Services</a>
-        <a href="vehicules.html">Véhicules</a>
+        <a href="vehicles.html">Vehicles</a>
         <a href="contact.html" class="active" aria-current="page">Contact</a>
-        <a href="rendez-vous.html" class="btn btn-outline btn-sm">Prendre rendez-vous</a>
-        <span class="lang-switch"><a href="../contact.html" hreflang="en" lang="en" aria-label="English version">EN</a><span class="lang-current" aria-current="true">FR</span></span>
+        <a href="appointment.html" class="btn btn-outline btn-sm">Book Appointment</a>
+        <span class="lang-switch"><span class="lang-current" aria-current="true">EN</span><a href="../contact.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a></span>
       </nav>
     </div>
   </header>
@@ -41,8 +41,8 @@
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow reveal">Contact</p>
-        <h1 class="reveal">Communiquez avec nous.</h1>
-        <p class="page-lead reveal">Des questions sur votre véhicule ou nos services? Notre équipe est là pour vous aider.</p>
+        <h1 class="reveal">Get in touch.</h1>
+        <p class="page-lead reveal">Questions about your vehicle or our services? Our team is here to help.</p>
       </div>
     </section>
 
@@ -50,71 +50,71 @@
       <div class="container contact-grid">
 
         <div class="contact-info">
-          <!-- TODO: remplacer les coordonnées temporaires par les vraies informations -->
+          <!-- TODO: replace placeholder contact details with real information -->
           <dl class="info-list reveal">
             <div>
-              <dt>Adresse</dt>
-              <dd>[Adresse]<br>[Ville, province, code postal]</dd>
+              <dt>Address</dt>
+              <dd>[Street Address]<br>[City, Province / State, Postal Code]</dd>
             </div>
             <div>
-              <dt>Téléphone</dt>
-              <dd><a href="tel:+10000000000">[Numéro de téléphone]</a></dd>
+              <dt>Phone</dt>
+              <dd><a href="tel:+10000000000">[Phone Number]</a></dd>
             </div>
             <div>
-              <dt>Courriel</dt>
-              <dd><a href="mailto:info@example.com">[Adresse courriel]</a></dd>
+              <dt>Email</dt>
+              <dd><a href="mailto:info@example.com">[Email Address]</a></dd>
             </div>
           </dl>
 
           <div class="hours reveal">
-            <h3>Heures d'ouverture</h3>
-            <!-- TODO: confirmer les heures (et mettre à jour HOURS dans js/main.js) -->
+            <h3>Business Hours</h3>
+            <!-- TODO: confirm opening hours (also update HOURS in js/main.js) -->
             <table>
-              <tr><td>Lundi – vendredi</td><td>8 h – 18 h</td></tr>
-              <tr><td>Samedi</td><td>9 h – 14 h</td></tr>
-              <tr><td>Dimanche</td><td>Fermé</td></tr>
+              <tr><td>Monday – Friday</td><td>8:00 – 18:00</td></tr>
+              <tr><td>Saturday</td><td>9:00 – 14:00</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
             </table>
           </div>
 
           <div class="map reveal">
-            <!-- TODO: remplacer par une carte Google Maps intégrée -->
+            <!-- TODO: replace with a Google Maps embed for the garage address -->
             <div class="map-placeholder">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <span>Emplacement</span>
+              <span>Map location</span>
             </div>
           </div>
         </div>
 
         <div>
           <div class="booking-callout reveal">
-            <h3>Vous souhaitez prendre rendez-vous?</h3>
-            <p>Utilisez notre page de rendez-vous pour choisir votre service, un dépôt du véhicule ou une heure précise.</p>
-            <a href="rendez-vous.html" class="btn btn-gold">Prendre rendez-vous</a>
+            <h3>Looking to book your vehicle in?</h3>
+            <p>Use our appointment page to choose your service, a drop-off or a precise appointment time.</p>
+            <a href="appointment.html" class="btn btn-gold">Book an Appointment</a>
           </div>
 
           <div class="form-wrap reveal">
-            <form class="contact-form js-validate" novalidate data-success="Merci — votre message a bien été reçu. Nous vous répondrons sous peu.">
-              <h3>Envoyez-nous un message</h3>
-              <p class="form-intro">Les champs marqués d'un * sont obligatoires.</p>
+            <form class="contact-form js-validate" novalidate data-success="Thank you — your message has been received. We will get back to you shortly.">
+              <h3>Send us a message</h3>
+              <p class="form-intro">Fields marked * are required.</p>
               <div class="form-row">
                 <div class="field">
-                  <label for="c-name">Nom complet *</label>
+                  <label for="c-name">Full Name *</label>
                   <input id="c-name" name="name" type="text" autocomplete="name" required>
                 </div>
                 <div class="field">
-                  <label for="c-phone">Téléphone</label>
+                  <label for="c-phone">Phone</label>
                   <input id="c-phone" name="phone" type="tel" autocomplete="tel">
                 </div>
               </div>
               <div class="field">
-                <label for="c-email">Courriel *</label>
+                <label for="c-email">Email *</label>
                 <input id="c-email" name="email" type="email" autocomplete="email" required>
               </div>
               <div class="field">
                 <label for="c-message">Message *</label>
                 <textarea id="c-message" name="message" rows="5" required></textarea>
               </div>
-              <button type="submit" class="btn btn-gold btn-block">Envoyer le message</button>
+              <button type="submit" class="btn btn-gold btn-block">Send Message</button>
               <p class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -126,19 +126,19 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="index.html" class="brand" aria-label="Exotik Garage — accueil">
+      <a href="index.html" class="brand" aria-label="Exotik Garage — home">
         <img src="../assets/logo.png" alt="Exotik Garage" class="brand-logo footer-logo" onerror="this.parentElement.classList.add('no-logo')">
         <span class="brand-text">EXOTIK GARAGE</span>
       </a>
-      <p class="footer-slogan">La précision au service de la performance.</p>
-      <nav class="footer-nav" aria-label="Pied de page">
-        <a href="a-propos.html">À propos</a>
+      <p class="footer-slogan">Precision Meets Performance.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="about.html">About</a>
         <a href="services.html">Services</a>
-        <a href="vehicules.html">Véhicules</a>
+        <a href="vehicles.html">Vehicles</a>
         <a href="contact.html">Contact</a>
-        <a href="rendez-vous.html">Rendez-vous</a>
+        <a href="appointment.html">Appointments</a>
       </nav>
-      <p class="copyright">© <span class="year"></span> Exotik Garage. Tous droits réservés.</p>
+      <p class="copyright">© <span class="year"></span> Exotik Garage. All rights reserved.</p>
     </div>
   </footer>
 

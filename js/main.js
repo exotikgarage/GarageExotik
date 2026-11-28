@@ -42,6 +42,9 @@
       noTimesLeft: "No times remain on this date. Please choose another date.",
       openOnDay: (a, b) => `Open ${a} – ${b} on this day.`,
       selectService: "Please select at least one service.",
+      pickDate: "Please choose a date.",
+      prevMonth: "Previous month",
+      nextMonth: "Next month",
       windows: { early: "Early morning", late: "Late morning", afternoon: "Afternoon" },
       sum: {
         service: "Service", vehicle: "Vehicle", arrival: "Arrival", date: "Date",
@@ -69,6 +72,9 @@
       noTimesLeft: "Aucune heure n'est disponible à cette date. Veuillez choisir une autre date.",
       openOnDay: (a, b) => `Ouvert de ${a} à ${b} ce jour-là.`,
       selectService: "Veuillez sélectionner au moins un service.",
+      pickDate: "Veuillez choisir une date.",
+      prevMonth: "Mois précédent",
+      nextMonth: "Mois suivant",
       windows: { early: "Début de matinée", late: "Fin de matinée", afternoon: "Après-midi" },
       sum: {
         service: "Service", vehicle: "Véhicule", arrival: "Arrivée", date: "Date",
@@ -246,8 +252,6 @@
   today.setHours(0, 0, 0, 0);
   const maxDate = new Date(today);
   maxDate.setMonth(maxDate.getMonth() + 3);
-  dateInput.min = toISO(today);
-  dateInput.max = toISO(maxDate);
 
   /** Returns hours for a date, or null if closed. */
   const hoursFor = (iso) => (iso ? HOURS[parseISO(iso).getDay()] : undefined);
@@ -258,6 +262,126 @@
     const n = new Date();
     return n.getHours() + n.getMinutes() / 60 + 0.5; // need at least 30 min notice
   };
+
+  /** Can this date be booked? (in range, open, and time left if today) */
+  const isBookable = (d) => {
+    if (d < today || d > maxDate) return false;
+    const h = HOURS[d.getDay()];
+    if (!h) return false;
+    return nowCutoff(toISO(d)) <= h[1] - LAST_SLOT_BEFORE_CLOSE;
+  };
+
+  /* =========================================================
+     Inline calendar (always visible, large touch targets)
+     ========================================================= */
+  const calendar = document.getElementById("calendar");
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const monthFmt = new Intl.DateTimeFormat(T.locale, { month: "long", year: "numeric" });
+  const dayFmt = new Intl.DateTimeFormat(T.locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const wkFmt = new Intl.DateTimeFormat(T.locale, { weekday: "short" });
+  // Week starts Monday; build weekday labels from a known Monday (2024-01-01)
+  const weekdays = Array.from({ length: 7 }, (_, i) => cap(wkFmt.format(new Date(2024, 0, 1 + i)).replace(".", "")));
+
+  // First bookable day — the calendar opens on its month
+  const firstBookable = (() => {
+    const d = new Date(today);
+    while (d <= maxDate && !isBookable(d)) d.setDate(d.getDate() + 1);
+    return d;
+  })();
+  let viewYear = firstBookable.getFullYear();
+  let viewMonth = firstBookable.getMonth();
+  let focusISO = null; // date to focus after re-render (keyboard nav)
+
+  const renderCalendar = () => {
+    const first = new Date(viewYear, viewMonth, 1);
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const offset = (first.getDay() + 6) % 7; // Monday = 0
+    const selected = dateInput.value;
+    const todayISO = toISO(today);
+    const canPrev = new Date(viewYear, viewMonth, 0) >= today;          // last day of prev month
+    const canNext = new Date(viewYear, viewMonth + 1, 1) <= maxDate;    // first day of next month
+
+    // Roving tabindex: selected day, else first bookable day in view
+    let tabISO = null;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(viewYear, viewMonth, d);
+      if (toISO(dt) === selected) { tabISO = selected; break; }
+      if (!tabISO && isBookable(dt)) tabISO = toISO(dt);
+    }
+
+    let cells = "";
+    for (let i = 0; i < offset; i++) cells += '<span class="cal-day cal-empty" aria-hidden="true"></span>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(viewYear, viewMonth, d);
+      const iso = toISO(dt);
+      const ok = isBookable(dt);
+      const cls = ["cal-day"];
+      if (iso === todayISO) cls.push("is-today");
+      if (iso === selected) cls.push("is-selected");
+      cells += `<button type="button" class="${cls.join(" ")}" data-date="${iso}"` +
+        ` aria-label="${dayFmt.format(dt)}"${iso === selected ? ' aria-pressed="true"' : ""}` +
+        `${ok ? "" : " disabled"} tabindex="${iso === tabISO ? 0 : -1}">${d}</button>`;
+    }
+
+    calendar.innerHTML =
+      `<div class="cal-head">
+        <button type="button" class="cal-nav" data-nav="-1" aria-label="${T.prevMonth}"${canPrev ? "" : " disabled"}>‹</button>
+        <span class="cal-title" aria-live="polite">${cap(monthFmt.format(first))}</span>
+        <button type="button" class="cal-nav" data-nav="1" aria-label="${T.nextMonth}"${canNext ? "" : " disabled"}>›</button>
+      </div>
+      <div class="cal-grid cal-weekdays" aria-hidden="true">${weekdays.map((w) => `<span>${w}</span>`).join("")}</div>
+      <div class="cal-grid cal-days">${cells}</div>`;
+
+    if (focusISO) {
+      const btn = calendar.querySelector(`[data-date="${focusISO}"]`);
+      if (btn) btn.focus();
+      focusISO = null;
+    }
+  };
+
+  const selectDate = (iso) => {
+    dateInput.value = iso;
+    clearError(fieldOf(dateInput));
+    const h = hoursFor(iso);
+    dateHint.textContent = h ? T.openOnDay(fmtTime(h[0]), fmtTime(h[1])) : defaultHint;
+    focusISO = iso;
+    renderCalendar();
+    renderSlots();
+  };
+
+  calendar.addEventListener("click", (e) => {
+    const nav = e.target.closest(".cal-nav");
+    if (nav && !nav.disabled) {
+      const m = new Date(viewYear, viewMonth + Number(nav.dataset.nav), 1);
+      viewYear = m.getFullYear();
+      viewMonth = m.getMonth();
+      renderCalendar();
+      const again = calendar.querySelector(`.cal-nav[data-nav="${nav.dataset.nav}"]`);
+      (again && !again.disabled ? again : calendar.querySelector('.cal-day[tabindex="0"]') || calendar).focus();
+      return;
+    }
+    const day = e.target.closest(".cal-day[data-date]");
+    if (day && !day.disabled) selectDate(day.dataset.date);
+  });
+
+  // Arrow keys move between days (skipping unavailable ones), crossing months
+  calendar.addEventListener("keydown", (e) => {
+    const day = e.target.closest(".cal-day[data-date]");
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!day || !step) return;
+    e.preventDefault();
+    const d = parseISO(day.dataset.date);
+    do { d.setDate(d.getDate() + step); } while (d >= today && d <= maxDate && !isBookable(d));
+    if (d < today || d > maxDate) return;
+    viewYear = d.getFullYear();
+    viewMonth = d.getMonth();
+    focusISO = toISO(d);
+    renderCalendar();
+    const btn = calendar.querySelector(`[data-date="${focusISO}"]`);
+    if (btn) { calendar.querySelectorAll(".cal-day[tabindex='0']").forEach((b) => (b.tabIndex = -1)); btn.tabIndex = 0; btn.focus(); }
+  });
+
+  renderCalendar();
 
   const radio = (name, value, label, disabled) =>
     `<label class="slot${disabled ? " is-disabled" : ""}"><input type="radio" name="${name}" value="${value}" required${disabled ? " disabled" : ""}><span>${label}</span></label>`;
@@ -300,22 +424,6 @@
     }).join("") || empty(T.noWindows);
   };
 
-  dateInput.addEventListener("change", () => {
-    const h = hoursFor(dateInput.value);
-    dateInput.setCustomValidity(h === null ? "closed" : "");
-    if (h === null) {
-      showError(fieldOf(dateInput), T.closedDay);
-      dateHint.textContent = defaultHint;
-    } else if (h) {
-      dateHint.textContent = T.openOnDay(fmtTime(h[0]), fmtTime(h[1]));
-    }
-    renderSlots();
-  });
-  // Show the custom closed message on submit too
-  Object.defineProperty(dateInput, "validationMessageCustom", {
-    get: () => (dateInput.validity.customError ? T.closedDay : null)
-  });
-
   /* Drop-off vs precise time */
   const setMode = (mode) => {
     const isDrop = mode === "dropoff";
@@ -340,13 +448,18 @@
       if (!Array.from(services).some((c) => c.checked)) {
         errs.push([services[0], fieldOf(services[0]), T.selectService]);
       }
-      // Guard: a mode and a valid date are chosen, but no selectable slot remains (e.g. late today)
+      // Date is chosen from the calendar (hidden input, so check it manually)
+      const calFocus = calendar.querySelector('.cal-day[tabindex="0"]') || calendar;
+      if (!dateInput.value) {
+        errs.push([calFocus, fieldOf(dateInput), T.pickDate]);
+      }
+      // Guard: a mode and a date are chosen, but no selectable slot remains (e.g. late today)
       const mode = (booking.querySelector('input[name="arrival"]:checked') || {}).value;
       const groupName = mode === "dropoff" ? "dropoffWindow" : mode === "scheduled" ? "time" : null;
-      if (groupName && dateInput.value && dateInput.validity.valid &&
+      if (groupName && dateInput.value &&
           !booking.querySelector(`input[name="${groupName}"]:not(:disabled)`)) {
         const box = groupName === "time" ? slotBox : windowBox;
-        errs.push([dateInput, fieldOf(box), T.noTimesLeft]);
+        errs.push([calFocus, fieldOf(box), T.noTimesLeft]);
       }
       return errs;
     });
