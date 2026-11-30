@@ -658,7 +658,7 @@ h2 {
     flex-direction: column;
     justify-content: center;
     gap: 2rem;
-    background: rgba(5,5,5,0.98);
+    background: var(--black);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.4s var(--ease), visibility 0.4s;
@@ -1277,4 +1277,46 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .cal-grid { gap: 0.3rem; }
   .cal-day { font-size: 1rem; min-height: 40px; }
   .cal-weekdays span { letter-spacing: 0.05em; font-size: 0.65rem; }
+}
+
+/* ---------- Footer contact line ---------- */
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.9rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.75);
+}
+.footer-contact span { color: var(--gold); }
+.footer-contact a { transition: color 0.3s var(--ease); }
+.footer-contact a:hover { color: var(--gold); }
+@media (max-width: 600px) {
+  .footer-contact { flex-direction: column; gap: 0.35rem; }
+  .footer-contact span { display: none; }
+}
+.info-list dd a { line-height: 1.6; }
+
+/* ---------- Mobile refinements ---------- */
+.cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.link-arrow { padding: 0.6rem 0; }
+@media (max-width: 600px) {
+  .booking-section .container { padding: 0 1rem; }
+  .form-step { padding: 1.5rem 1rem; }
+  .form-step > legend { font-size: 1.05rem; margin-bottom: 1.5rem; }
+  .calendar { padding: 0.75rem 0.4rem 0.9rem; }
+  .cal-grid { gap: 0.25rem; }
+  .cal-day { min-height: 0; font-size: 1rem; }
+  .cal-head { margin-bottom: 0.9rem; padding: 0 0.25rem; }
+  .cal-nav { width: 44px; height: 44px; }
+  .slot-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+  .slot-grid-wide { grid-template-columns: 1fr; }
+  .chip span { padding: 0.75rem 1rem; }
+  .map iframe { height: 240px; }
+  .hero { padding-bottom: 5rem; }
+  .scroll-cue { display: none; }
+}
+@media (max-width: 880px) {
+  .site-header.scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(5,5,5,0.97); }
 }
