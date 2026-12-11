@@ -498,6 +498,11 @@
      *   });
      */
 
+    /* Meta Pixel: count a successful booking request as a Lead (for Meta ads). */
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Lead", { content_name: "Rendez-vous", content_category: services, lang: LANG });
+    }
+
     const summary = document.getElementById("booking-summary");
     summary.innerHTML = "";
     rows.forEach(([k, v]) => {
