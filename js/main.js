@@ -9,7 +9,7 @@
   const HOURS = {
     0: null,
     1: [8, 18], 2: [8, 18], 3: [8, 18], 4: [8, 18], 5: [8, 18],
-    6: [9, 14]
+    6: [9, 17]
   };
   const SLOT_MINUTES = 30;          // spacing of precise appointment times
   const LAST_SLOT_BEFORE_CLOSE = 1; // hours: last appointment starts 1h before closing
