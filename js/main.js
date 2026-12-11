@@ -13,6 +13,10 @@
   };
   const SLOT_MINUTES = 30;          // spacing of precise appointment times
   const LAST_SLOT_BEFORE_CLOSE = 1; // hours: last appointment starts 1h before closing
+  // Booking requests are sent to the shop's office app (Garage Exotik Office), where
+  // they show up as "Website request (to confirm)" appointments.
+  const BOOKING_URL = "https://exotik-garage-office.pages.dev/api/booking";
+  const SHOP_PHONE = "514-715-8707";
   const DROPOFF_WINDOWS = [         // [key, start, end] — labels come from the text table below
     ["early", 8, 9.5],
     ["late", 9.5, 12],
@@ -35,6 +39,9 @@
       makeSelection: "Please make a selection.",
       completeField: "Please complete this field.",
       reviewFields: "Please review the highlighted fields.",
+      sending: "Sending…",
+      sendFailed: (p) => `Sorry, your request could not be sent. Please try again in a moment or call us at ${p}.`,
+      tooMany: (p) => `Too many requests were sent from this connection. Please call us at ${p}.`,
       pickDateTimes: "Select a date to see available times.",
       pickDateWindows: "Select a date to see drop-off windows.",
       closedDay: "We are closed on this day. Please choose another date.",
@@ -65,6 +72,9 @@
       makeSelection: "Veuillez faire une sélection.",
       completeField: "Veuillez remplir ce champ.",
       reviewFields: "Veuillez vérifier les champs indiqués.",
+      sending: "Envoi en cours…",
+      sendFailed: (p) => `Désolé, votre demande n'a pas pu être envoyée. Réessayez dans un instant ou appelez-nous au ${p}.`,
+      tooMany: (p) => `Trop de demandes ont été envoyées depuis cette connexion. Veuillez nous appeler au ${p}.`,
       pickDateTimes: "Choisissez une date pour voir les heures disponibles.",
       pickDateWindows: "Choisissez une date pour voir les plages de dépôt.",
       closedDay: "Nous sommes fermés ce jour-là. Veuillez choisir une autre date.",
@@ -383,8 +393,9 @@
 
   renderCalendar();
 
-  const radio = (name, value, label, disabled) =>
-    `<label class="slot${disabled ? " is-disabled" : ""}"><input type="radio" name="${name}" value="${value}" required${disabled ? " disabled" : ""}><span>${label}</span></label>`;
+  const hhmm = (t) => `${pad(Math.floor(t))}:${pad(Math.round((t % 1) * 60))}`;
+  const radio = (name, value, label, disabled, at) =>
+    `<label class="slot${disabled ? " is-disabled" : ""}"><input type="radio" name="${name}" value="${value}" data-hhmm="${at || ""}" required${disabled ? " disabled" : ""}><span>${label}</span></label>`;
 
   const renderSlots = () => {
     const iso = dateInput.value;
@@ -408,7 +419,7 @@
     let html = "";
     for (let t = open; t <= close - LAST_SLOT_BEFORE_CLOSE + 1e-9; t += SLOT_MINUTES / 60) {
       const label = fmtTime(t);
-      html += radio("time", label, label, t < cutoff);
+      html += radio("time", label, label, t < cutoff, hhmm(t));
     }
     slotBox.innerHTML = html;
 
@@ -420,7 +431,7 @@
     if (windows.length) windows[0][1] = open;
     windowBox.innerHTML = windows.map(([name, start, end]) => {
       const range = `${fmtTime(start)} – ${fmtTime(end)}`;
-      return radio("dropoffWindow", `${name} (${range})`, `${name}<small>${range}</small>`, end <= cutoff);
+      return radio("dropoffWindow", `${name} (${range})`, `${name}<small>${range}</small>`, end <= cutoff, hhmm(start));
     }).join("") || empty(T.noWindows);
   };
 
@@ -438,8 +449,10 @@
     r.addEventListener("change", () => setMode(r.value)));
 
   /* Submit */
-  booking.addEventListener("submit", (e) => {
+  let sending = false;
+  booking.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (sending) return;
     setStatus(status, "");
 
     const bad = validate(booking, () => {
@@ -490,17 +503,47 @@
       [S.contact, `${data.get("phone")} · ${data.get("email")}`]
     ];
 
-    /*
-     * TODO: send the booking to your backend or a form service, e.g.:
-     *   data.append("language", LANG);
-     *   fetch("https://formspree.io/f/your-id", {
-     *     method: "POST", body: data, headers: { Accept: "application/json" }
-     *   });
-     */
+    /* Send the request to the shop's office app. */
+    const chosen = booking.querySelector(`input[name="${isDrop ? "dropoffWindow" : "time"}"]:checked`);
+    const payload = {
+      lang: LANG,
+      name: data.get("name"), phone: data.get("phone"), email: data.get("email"),
+      contactPref: data.get("contactPref"),
+      services: data.getAll("services"), issue: data.get("issue"),
+      make, model: data.get("model"), year: data.get("year"),
+      mileage: data.get("mileage"), plate: data.get("plate"), vin: data.get("vin"),
+      arrival: data.get("arrival"), date: data.get("date"),
+      time: chosen ? chosen.dataset.hhmm : "", slot: chosen ? chosen.value : "",
+      pickup: data.get("pickup"), waiting: data.get("waiting"),
+      website: data.get("website") // spam trap, empty for real visitors
+    };
+    const submitBtn = booking.querySelector('button[type="submit"]');
+    sending = true;
+    submitBtn.disabled = true;
+    setStatus(status, T.sending);
+    let result;
+    try {
+      const res = await fetch(BOOKING_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      result = await res.json().catch(() => ({}));
+      if (!res.ok || !result.ok) throw new Error(res.status === 429 ? "too_many" : "failed");
+    } catch (err) {
+      setStatus(status, (err.message === "too_many" ? T.tooMany : T.sendFailed)(SHOP_PHONE), "error");
+      return;
+    } finally {
+      sending = false;
+      submitBtn.disabled = false;
+    }
+    setStatus(status, "");
 
-    /* Meta Pixel: count a successful booking request as a Lead (for Meta ads). */
+    /* Meta Pixel: count the booking request as a Lead (for Meta ads). The event id
+       matches the one the office app sends, so Meta counts the lead once. */
     if (typeof window.fbq === "function") {
-      window.fbq("track", "Lead", { content_name: "Rendez-vous", content_category: services, lang: LANG });
+      const opts = result.leadEventId ? { eventID: result.leadEventId } : undefined;
+      window.fbq("track", "Lead", { content_name: "Rendez-vous", content_category: services, lang: LANG }, opts);
     }
 
     const summary = document.getElementById("booking-summary");
