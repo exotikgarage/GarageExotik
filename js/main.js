@@ -15,7 +15,10 @@
   const LAST_SLOT_BEFORE_CLOSE = 1; // hours: last appointment starts 1h before closing
   // Booking requests are sent to the shop's office app (Garage Exotik Office), where
   // they show up as "Website request (to confirm)" appointments.
-  const BOOKING_URL = "https://exotik-garage-office.pages.dev/api/booking";
+  const APP_URL = "https://exotik-garage-office.pages.dev";
+  const BOOKING_URL = APP_URL + "/api/booking";
+  // Contact form messages show on the office app's dashboard ("New messages from the website").
+  const MESSAGE_URL = APP_URL + "/api/message";
   const SHOP_PHONE = "450-857-0800";
   const DROPOFF_WINDOWS = [         // [key, start, end] — labels come from the text table below
     ["early", 8, 9.5],
@@ -35,6 +38,10 @@
       chooseOption: "Please choose an option.",
       invalidEmail: "Please enter a valid email address.",
       invalidVin: "A VIN has 17 letters and numbers (no I, O or Q).",
+      invalidPhone: "Please enter a 10-digit phone number, e.g. 514-555-1234.",
+      dateGone: "This date is no longer available. Please choose another date.",
+      msgSent: "Thank you, your message has been sent. We will get back to you shortly.",
+      taken: "Already booked",
       invalidDate: "Please choose a valid date.",
       makeSelection: "Please make a selection.",
       completeField: "Please complete this field.",
@@ -68,6 +75,10 @@
       chooseOption: "Veuillez choisir une option.",
       invalidEmail: "Veuillez entrer une adresse courriel valide.",
       invalidVin: "Un NIV compte 17 lettres et chiffres (sans I, O ni Q).",
+      invalidPhone: "Veuillez entrer un numéro de téléphone à 10 chiffres, ex. 514 555-1234.",
+      dateGone: "Cette date n'est plus disponible. Veuillez choisir une autre date.",
+      msgSent: "Merci, votre message a bien été envoyé. Nous vous répondrons sous peu.",
+      taken: "Déjà réservé",
       invalidDate: "Veuillez choisir une date valide.",
       makeSelection: "Veuillez faire une sélection.",
       completeField: "Veuillez remplir ce champ.",
@@ -162,13 +173,21 @@
     if (el.type === "radio") return T.chooseOption;
     if (v.typeMismatch && el.type === "email") return T.invalidEmail;
     if (v.patternMismatch && el.name === "vin") return T.invalidVin;
+    if (v.customError && el.type === "tel") return T.invalidPhone;
     if (v.rangeUnderflow || v.rangeOverflow) return T.invalidDate;
     if (el.tagName === "SELECT") return T.makeSelection;
     return T.completeField;
   };
 
   /** Validates all enabled controls; returns first invalid element or null. */
+  // A phone number needs at least 10 digits (the office app refuses shorter ones).
+  const checkPhones = (form) => form.querySelectorAll('input[type="tel"]').forEach((el) => {
+    const n = el.value.replace(/\D/g, "").length;
+    el.setCustomValidity(el.value.trim() && n < 10 ? T.invalidPhone : "");
+  });
+
   const validate = (form, extraChecks) => {
+    checkPhones(form);
     let firstInvalid = null;
     const seen = new Set();
     form.querySelectorAll("input, select, textarea").forEach((el) => {
@@ -196,25 +215,67 @@
     form.addEventListener("change", (e) => clearError(fieldOf(e.target)));
   };
 
+  // The office app answers 400 with the name of the field it refused (name, phone, email, date…).
+  const FIELD_ERR = { phone: () => T.invalidPhone, email: () => T.invalidEmail, name: () => T.completeField, message: () => T.completeField, date: () => T.dateGone };
+  const showServerError = (form, code) => {
+    const el = code && FIELD_ERR[code] && form.querySelector(code === "date" ? "#date" : `[name="${code}"]`);
+    if (!el) return false;
+    const field = fieldOf(el);
+    showError(field, FIELD_ERR[code]());
+    (el.type === "hidden" ? field : el).scrollIntoView({ behavior: "smooth", block: "center" });
+    if (el.type !== "hidden") el.focus({ preventScroll: true });
+    return true;
+  };
+  const postJSON = async (url, payload) => {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok || !result.ok) {
+      const err = new Error(res.status === 429 ? "too_many" : "failed");
+      err.code = res.status === 400 ? result.error : "";
+      throw err;
+    }
+    return result;
+  };
+
   const setStatus = (status, text, type) => {
     status.textContent = text;
     status.className = "form-status" + (type ? " " + type : "");
   };
 
-  /* ---------- Simple forms (contact page) ---------- */
+  /* ---------- Contact form: sent to the office app ---------- */
   document.querySelectorAll("form.js-validate").forEach((form) => {
     const status = form.querySelector(".form-status");
+    const btn = form.querySelector('button[type="submit"]');
+    let busy = false;
     wireClearOnInput(form);
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (busy) return;
       const bad = validate(form);
       if (bad) {
         bad.focus();
         setStatus(status, T.reviewFields, "error");
         return;
       }
-      // TODO: send to your form service / backend here.
-      setStatus(status, form.dataset.success, "success");
+      const data = new FormData(form);
+      busy = true;
+      btn.disabled = true;
+      setStatus(status, T.sending);
+      try {
+        await postJSON(MESSAGE_URL, {
+          lang: LANG, name: data.get("name"), phone: data.get("phone"), email: data.get("email"),
+          message: data.get("message"), website: data.get("website")
+        });
+      } catch (err) {
+        if (showServerError(form, err.code)) setStatus(status, T.reviewFields, "error");
+        else setStatus(status, (err.message === "too_many" ? T.tooMany : T.sendFailed)(SHOP_PHONE), "error");
+        return;
+      } finally {
+        busy = false;
+        btn.disabled = false;
+      }
+      if (typeof window.fbq === "function") window.fbq("track", "Contact", { lang: LANG });
+      setStatus(status, form.dataset.success || T.msgSent, "success");
       form.reset();
     });
   });
@@ -257,8 +318,15 @@
     if (isOther) otherInput.focus();
   });
 
+  /* The shop's clock (Montréal/Toronto time), so "today" and the 30-min notice match the shop
+     even if the visitor's device is set to another time zone. */
+  const shopNow = () => {
+    try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Toronto" })); }
+    catch (e) { return new Date(); }
+  };
+
   /* Date limits: from today to 3 months ahead */
-  const today = new Date();
+  const today = shopNow();
   today.setHours(0, 0, 0, 0);
   const maxDate = new Date(today);
   maxDate.setMonth(maxDate.getMonth() + 3);
@@ -268,8 +336,8 @@
 
   /** Current time as decimal hours if date is today, else -1 */
   const nowCutoff = (iso) => {
-    if (iso !== toISO(new Date())) return -1;
-    const n = new Date();
+    if (iso !== toISO(shopNow())) return -1;
+    const n = shopNow();
     return n.getHours() + n.getMinutes() / 60 + 0.5; // need at least 30 min notice
   };
 
@@ -393,13 +461,28 @@
 
   renderCalendar();
 
+  /* Times already booked at the shop (from the office app). If it can't be reached,
+     every time stays available and the shop sorts it out when confirming. */
+  let busy = [];
+  fetch(BOOKING_URL, { method: "GET" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (d && Array.isArray(d.busy)) { busy = d.busy; renderSlots(); } })
+    .catch(() => {});
+  const toMin = (s) => { const [h, m] = String(s).split(":").map(Number); return h * 60 + m; };
+  const isTaken = (iso, t) => {
+    const m = Math.round(t * 60);
+    return busy.some((b) => b.date === iso && m >= toMin(b.time) && m < toMin(b.time) + (Number(b.duration) || 60));
+  };
+
   const hhmm = (t) => `${pad(Math.floor(t))}:${pad(Math.round((t % 1) * 60))}`;
-  const radio = (name, value, label, disabled, at) =>
-    `<label class="slot${disabled ? " is-disabled" : ""}"><input type="radio" name="${name}" value="${value}" data-hhmm="${at || ""}" required${disabled ? " disabled" : ""}><span>${label}</span></label>`;
+  const radio = (name, value, label, disabled, at, taken) =>
+    `<label class="slot${disabled ? " is-disabled" : ""}${taken ? " is-taken" : ""}"${taken ? ` title="${T.taken}"` : ""}><input type="radio" name="${name}" value="${value}" data-hhmm="${at || ""}" required${disabled ? " disabled" : ""}${taken ? ` aria-label="${label} (${T.taken})"` : ""}><span>${label}</span></label>`;
 
   const renderSlots = () => {
     const iso = dateInput.value;
     const h = hoursFor(iso);
+    const prevTime = (booking.querySelector('input[name="time"]:checked') || {}).value;
+    const prevWin = (booking.querySelector('input[name="dropoffWindow"]:checked') || {}).value;
 
     if (!iso) {
       slotBox.innerHTML = empty(T.pickDateTimes);
@@ -419,7 +502,8 @@
     let html = "";
     for (let t = open; t <= close - LAST_SLOT_BEFORE_CLOSE + 1e-9; t += SLOT_MINUTES / 60) {
       const label = fmtTime(t);
-      html += radio("time", label, label, t < cutoff, hhmm(t));
+      const taken = isTaken(iso, t);
+      html += radio("time", label, label, t < cutoff || taken, hhmm(t), taken);
     }
     slotBox.innerHTML = html;
 
@@ -433,7 +517,21 @@
       const range = `${fmtTime(start)} – ${fmtTime(end)}`;
       return radio("dropoffWindow", `${name} (${range})`, `${name}<small>${range}</small>`, end <= cutoff, hhmm(start));
     }).join("") || empty(T.noWindows);
+
+    // Keep what the visitor had picked, if it is still available (e.g. after taken times arrive)
+    [["time", prevTime], ["dropoffWindow", prevWin]].forEach(([n, v]) => {
+      if (!v) return;
+      const el = Array.from(booking.querySelectorAll(`input[name="${n}"]`)).find((x) => x.value === v);
+      if (el && !el.disabled) el.checked = true;
+    });
   };
+
+  /* Links like rendez-vous.html?service=diagnostic tick that service */
+  const wanted = new URLSearchParams(location.search).get("service");
+  if (wanted) {
+    const box = booking.querySelector(`input[name="services"][data-key="${CSS.escape(wanted)}"]`);
+    if (box) box.checked = true;
+  }
 
   /* Drop-off vs precise time */
   const setMode = (mode) => {
@@ -523,15 +621,10 @@
     setStatus(status, T.sending);
     let result;
     try {
-      const res = await fetch(BOOKING_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      result = await res.json().catch(() => ({}));
-      if (!res.ok || !result.ok) throw new Error(res.status === 429 ? "too_many" : "failed");
+      result = await postJSON(BOOKING_URL, payload);
     } catch (err) {
-      setStatus(status, (err.message === "too_many" ? T.tooMany : T.sendFailed)(SHOP_PHONE), "error");
+      if (showServerError(booking, err.code)) setStatus(status, T.reviewFields, "error");
+      else setStatus(status, (err.message === "too_many" ? T.tooMany : T.sendFailed)(SHOP_PHONE), "error");
       return;
     } finally {
       sending = false;

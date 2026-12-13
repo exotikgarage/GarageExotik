@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://exotikgarage.ca/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/a-propos.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/services.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/en/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/services.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/vehicules.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/vehicules.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/vehicles.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/en/vehicles.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/vehicules.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/vehicles.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/rendez-vous.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/rendez-vous.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/appointment.html"/>
+  </url>
+  <url>
+    <loc>https://exotikgarage.ca/en/appointment.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/rendez-vous.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/appointment.html"/>
+  </url>
+</urlset>
