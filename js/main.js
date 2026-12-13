@@ -103,7 +103,7 @@
         waiting: "Attente", contact: "Coordonnées",
         dropoff: "Dépôt du véhicule", scheduled: "Rendez-vous à heure précise"
       },
-      time: (h, m) => `${h} h ${m}`
+      time: (h, m) => (m === "00" ? `${h} h` : `${h} h ${m}`)
     }
   };
   const T = TEXT[LANG];
@@ -143,6 +143,32 @@
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("visible"));
+  }
+
+  /* ---------- "Open now" badge (home page), in shop time ---------- */
+  const openBadge = document.getElementById("open-status");
+  if (openBadge) {
+    const n = (() => { try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Toronto" })); } catch (e) { return new Date(); } })();
+    const t = n.getHours() + n.getMinutes() / 60;
+    const fmt = (x) => LANG === "fr" ? `${Math.floor(x)} h${x % 1 ? " " + String(Math.round((x % 1) * 60)).padStart(2, "0") : ""}`
+      : (() => { const h = Math.floor(x), m = Math.round((x % 1) * 60); return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`; })();
+    const dayFr = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+    const dayEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const today = HOURS[n.getDay()];
+    let text, open = false;
+    if (today && t >= today[0] && t < today[1]) {
+      open = true;
+      text = LANG === "fr" ? `Ouvert maintenant · jusqu'à ${fmt(today[1])}` : `Open now · until ${fmt(today[1])}`;
+    } else {
+      // next opening: later today, or the next open day
+      let d = today && t < today[0] ? 0 : 1;
+      while (d < 8 && !HOURS[(n.getDay() + d) % 7]) d++;
+      const wd = (n.getDay() + d) % 7, h = HOURS[wd];
+      const when = d === 0 ? (LANG === "fr" ? "aujourd'hui" : "today") : d === 1 ? (LANG === "fr" ? "demain" : "tomorrow") : (LANG === "fr" ? dayFr[wd] : dayEn[wd]);
+      text = LANG === "fr" ? `Fermé · ouvre ${when} à ${fmt(h[0])}` : `Closed · opens ${when} at ${fmt(h[0])}`;
+    }
+    openBadge.textContent = text;
+    openBadge.classList.add(open ? "is-open" : "is-closed");
   }
 
   /* ---------- Footer year ---------- */
@@ -537,6 +563,8 @@
   const setMode = (mode) => {
     const isDrop = mode === "dropoff";
     const isSched = mode === "scheduled";
+    const whenEmpty = document.getElementById("when-empty");
+    if (whenEmpty) whenEmpty.hidden = isDrop || isSched;
     dropoffWrap.hidden = !isDrop;
     scheduledWrap.hidden = !isSched;
     dropoffWrap.querySelector("fieldset").disabled = !isDrop;
