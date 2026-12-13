@@ -16,7 +16,7 @@
   // Booking requests are sent to the shop's office app (Garage Exotik Office), where
   // they show up as "Website request (to confirm)" appointments.
   const BOOKING_URL = "https://exotik-garage-office.pages.dev/api/booking";
-  const SHOP_PHONE = "514-715-8707";
+  const SHOP_PHONE = "450-857-0800";
   const DROPOFF_WINDOWS = [         // [key, start, end] — labels come from the text table below
     ["early", 8, 9.5],
     ["late", 9.5, 12],
