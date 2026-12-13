@@ -22,7 +22,7 @@
   <meta property="og:title" content="Book an Appointment — Exotik Garage">
   <meta property="og:description" content="Book your vehicle in at Exotik Garage. Choose your service, drop your vehicle off or select a precise appointment time.">
   <meta property="og:image" content="https://exotikgarage.ca/assets/logo.png">
-  <link rel="stylesheet" href="../css/styles.css?v=20261213">
+  <link rel="stylesheet" href="../css/styles.css?v=20261213c">
   <script>document.documentElement.classList.add("js");</script>
   <!-- Meta Pixel -->
   <script>
@@ -60,7 +60,7 @@
   </header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero page-hero-compact">
       <div class="container">
         <p class="eyebrow reveal">Appointments</p>
         <h1 class="reveal">Book your vehicle in.</h1>
@@ -184,49 +184,57 @@
               </div>
             </div>
 
-            <div class="field" data-group="date">
-              <span class="label" id="date-label">Preferred Date *</span>
-              <input type="hidden" id="date" name="date">
-              <div class="calendar" id="calendar" role="group" aria-labelledby="date-label"></div>
-              <small class="hint" id="date-hint">Monday – Friday 8:00 – 18:00 · Saturday 9:00 – 17:00 · Closed Sunday</small>
+            <div class="when-grid">
+              <div class="when-date">
+              <div class="field" data-group="date">
+                <span class="label" id="date-label">Preferred Date *</span>
+                <input type="hidden" id="date" name="date">
+                <div class="calendar" id="calendar" role="group" aria-labelledby="date-label"></div>
+                <small class="hint" id="date-hint">Monday – Friday 8:00 – 18:00 · Saturday 9:00 – 17:00 · Closed Sunday</small>
+              </div>
+              </div>
+              <div class="when-time">
+                <p class="when-empty" id="when-empty">First choose how you will bring your vehicle, then a date.</p>
+  
+              <!-- Drop-off options -->
+              <div class="conditional" id="dropoff-fields" hidden>
+                <fieldset disabled>
+                  <div class="field" data-group="dropoffWindow">
+                    <span class="label">Drop-off window *</span>
+                    <div class="slot-grid slot-grid-wide" id="dropoff-windows"></div>
+                  </div>
+                  <div class="field" data-group="pickup">
+                    <span class="label">When do you need the vehicle back? *</span>
+                    <div class="slot-grid slot-grid-wide">
+                      <label class="slot"><input type="radio" name="pickup" value="Same day if possible" required><span>Same day if possible</span></label>
+                      <label class="slot"><input type="radio" name="pickup" value="Next day is fine" required><span>Next day is fine</span></label>
+                      <label class="slot"><input type="radio" name="pickup" value="Flexible" required><span>I'm flexible</span></label>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+  
+              <!-- Precise time options -->
+              <div class="conditional" id="scheduled-fields" hidden>
+                <fieldset disabled>
+                  <div class="field" data-group="time">
+                    <span class="label">Appointment time *</span>
+                    <div class="slot-grid" id="time-slots">
+                      <p class="slot-empty">Select a date to see available times.</p>
+                    </div>
+                  </div>
+                  <div class="field" data-group="waiting">
+                    <span class="label">Will you wait at the garage? *</span>
+                    <div class="slot-grid slot-grid-wide">
+                      <label class="slot"><input type="radio" name="waiting" value="Yes, I'll wait" required><span>Yes, I'll wait</span></label>
+                      <label class="slot"><input type="radio" name="waiting" value="No, I'll leave the vehicle" required><span>No, I'll leave the vehicle</span></label>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+              </div>
             </div>
 
-            <!-- Drop-off options -->
-            <div class="conditional" id="dropoff-fields" hidden>
-              <fieldset disabled>
-                <div class="field" data-group="dropoffWindow">
-                  <span class="label">Drop-off window *</span>
-                  <div class="slot-grid slot-grid-wide" id="dropoff-windows"></div>
-                </div>
-                <div class="field" data-group="pickup">
-                  <span class="label">When do you need the vehicle back? *</span>
-                  <div class="slot-grid slot-grid-wide">
-                    <label class="slot"><input type="radio" name="pickup" value="Same day if possible" required><span>Same day if possible</span></label>
-                    <label class="slot"><input type="radio" name="pickup" value="Next day is fine" required><span>Next day is fine</span></label>
-                    <label class="slot"><input type="radio" name="pickup" value="Flexible" required><span>I'm flexible</span></label>
-                  </div>
-                </div>
-              </fieldset>
-            </div>
-
-            <!-- Precise time options -->
-            <div class="conditional" id="scheduled-fields" hidden>
-              <fieldset disabled>
-                <div class="field" data-group="time">
-                  <span class="label">Appointment time *</span>
-                  <div class="slot-grid" id="time-slots">
-                    <p class="slot-empty">Select a date to see available times.</p>
-                  </div>
-                </div>
-                <div class="field" data-group="waiting">
-                  <span class="label">Will you wait at the garage? *</span>
-                  <div class="slot-grid slot-grid-wide">
-                    <label class="slot"><input type="radio" name="waiting" value="Yes, I'll wait" required><span>Yes, I'll wait</span></label>
-                    <label class="slot"><input type="radio" name="waiting" value="No, I'll leave the vehicle" required><span>No, I'll leave the vehicle</span></label>
-                  </div>
-                </div>
-              </fieldset>
-            </div>
           </fieldset>
 
           <!-- STEP 4: CONTACT -->
@@ -326,6 +334,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261213"></script>
+  <script src="../js/main.js?v=20261213c"></script>
 </body>
 </html>

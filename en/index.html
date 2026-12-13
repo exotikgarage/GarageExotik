@@ -22,7 +22,7 @@
   <meta property="og:title" content="Exotik Garage — Precision Meets Performance">
   <meta property="og:description" content="Exotik Garage is a premium automotive service centre specializing in German, European, Italian and American performance vehicles.">
   <meta property="og:image" content="https://exotikgarage.ca/assets/logo.png">
-  <link rel="stylesheet" href="../css/styles.css?v=20261213">
+  <link rel="stylesheet" href="../css/styles.css?v=20261213c">
   <script>document.documentElement.classList.add("js");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Exotik Garage","url":"https://exotikgarage.ca/en/","logo":"https://exotikgarage.ca/assets/logo.png","image":"https://exotikgarage.ca/assets/logo.png","telephone":"+1-450-857-0800","email":"info@exotikgarage.ca","address":{"@type":"PostalAddress","streetAddress":"1485 Rue Joliot-Curie, local D","addressLocality":"Boucherville","addressRegion":"QC","postalCode":"J4B 7M4","addressCountry":"CA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"17:00"}],"areaServed":["Boucherville","Longueuil","Montréal","Rive-Sud"],"priceRange":"$$","availableLanguage":["fr","en"]}</script>
   <!-- Meta Pixel -->
@@ -65,7 +65,8 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-media" aria-hidden="true"></div>
-      <div class="container hero-content">
+      <div class="container hero-content hero-grid">
+        <div class="hero-main">
         <img src="../assets/logo.png" alt="Exotik Garage" class="hero-logo reveal" onerror="this.style.display='none'">
         <p class="eyebrow reveal">German · European · American</p>
         <h1 class="reveal">Precision Meets <span class="gold-text">Performance.</span></h1>
@@ -78,8 +79,27 @@
           <a href="appointment.html" class="btn btn-gold">Book an Appointment</a>
           <a href="services.html" class="btn btn-outline">Our Services</a>
         </div>
+        </div>
+        <aside class="hero-panel reveal" aria-label="Book in 2 minutes">
+          <p class="hp-status" id="open-status">Opening hours</p>
+          <h2 class="hp-title">Book in 2 minutes</h2>
+          <p class="hp-lead">Pick a service, a date and a time. We confirm quickly by phone, text or email.</p>
+          <p class="hp-label">Quick picks</p>
+          <div class="hp-chips"><a href="appointment.html?service=diagnostic" class="hp-chip">Diagnostic</a><a href="appointment.html?service=freins" class="hp-chip">Brakes</a><a href="appointment.html?service=entretien" class="hp-chip">Maintenance</a><a href="appointment.html?service=inspection" class="hp-chip">Inspection</a></div>
+          <a href="appointment.html" class="btn btn-gold btn-block">Book an Appointment</a>
+          <div class="hp-call"><span>Or call us</span><a href="tel:+14508570800">450-857-0800</a><small>1485D, rue Joliot-Curie, Boucherville</small></div>
+        </aside>
       </div>
       <a href="#intro" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <section class="trust-strip" aria-label="Our commitments">
+      <div class="container trust-grid">
+        <div class="trust-item reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><strong>Diagnostic $55</strong><span>Clear pricing from the start</span></div></div>
+        <div class="trust-item reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><strong>Your approval first</strong><span>No work without your OK</span></div></div>
+        <div class="trust-item reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><div><strong>Factory standards</strong><span>Proper procedures and tooling</span></div></div>
+        <div class="trust-item reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><div><strong>Français · English</strong><span>Service in your language</span></div></div>
+      </div>
     </section>
 
     <!-- INTRO -->
@@ -107,15 +127,16 @@
           <p class="eyebrow reveal">Our Services</p>
           <h2 class="reveal">Complete mechanical care</h2>
         </div>
-        <ul class="service-list">
-          <li class="reveal"><span>01</span>Advanced Diagnostics</li>
-          <li class="reveal"><span>02</span>Engine Services</li>
-          <li class="reveal"><span>03</span>Transmission Repairs</li>
-          <li class="reveal"><span>04</span>Brakes</li>
-          <li class="reveal"><span>05</span>Suspension &amp; Steering</li>
-          <li class="reveal"><span>06</span>Mechanical Repairs</li>
-          <li class="reveal"><span>07</span>Preventive Maintenance</li>
-        </ul>
+        <div class="svc-tiles">
+          <a class="svc-tile reveal" href="appointment.html?service=diagnostic"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="2"/><path d="M12 28l6-8 5 5 5-9 8 12"/><path d="M18 40h12M24 34v6"/></svg><h3>Advanced Diagnostics</h3><p>Warning lights, electrical faults</p><span class="svc-go">Book <span aria-hidden="true">→</span></span></a>
+          <a class="svc-tile reveal" href="appointment.html?service=moteur"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h6l3-4h10l3 4h6v16H10z"/><path d="M4 22v8M44 22v8M4 26h6M38 26h6"/><circle cx="24" cy="26" r="4"/></svg><h3>Engine Services</h3><p>Timing, turbo, leaks</p><span class="svc-go">Book <span aria-hidden="true">→</span></span></a>
+          <a class="svc-tile reveal" href="appointment.html?service=transmission"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="14" r="3"/><circle cx="24" cy="14" r="3"/><circle cx="34" cy="14" r="3"/><circle cx="14" cy="34" r="3"/><circle cx="24" cy="34" r="3"/><path d="M14 17v14M24 17v14M34 17v7H14"/></svg><h3>Transmission</h3><p>Automatic, manual, dual-clutch</p><span class="svc-go">Book <span aria-hidden="true">→</span></span></a>
+          <a class="svc-tile reveal" href="appointment.html?service=freins"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="5"/><path d="M33 9a16 16 0 0 1 6 9l-7 2a8 8 0 0 0-3-5z"/></svg><h3>Brakes</h3><p>Pads, rotors, ABS</p><span class="svc-go">Book <span aria-hidden="true">→</span></span></a>
+          <a class="svc-tile reveal" href="appointment.html?service=suspension"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v6M24 38v6"/><path d="M18 10h12M18 38h12"/><path d="M24 10l-6 4 12 4-12 4 12 4-12 4 12 4-6 4"/></svg><h3>Suspension &amp; Steering</h3><p>Shocks, air suspension</p><span class="svc-go">Book <span aria-hidden="true">→</span></span></a>
+          <a class="svc-tile reveal" href="appointment.html?service=mecanique"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 14-9l-6 6-6-2-2-6 6-6a10 10 0 0 0-3-3z"/></svg><h3>Mechanical Repairs</h3><p>Exhaust, cooling, electrical</p><span class="svc-go">Book <span aria-hidden="true">→</span></span></a>
+          <a class="svc-tile reveal" href="appointment.html?service=entretien"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="2"/><path d="M18 8V5h12v3"/><path d="M16 20l3 3 5-6M16 31l3 3 5-6M28 21h4M28 32h4"/></svg><h3>Preventive Maintenance</h3><p>Oil, filters, inspection</p><span class="svc-go">Book <span aria-hidden="true">→</span></span></a>
+          <a class="svc-tile reveal" href="appointment.html?service=inspection"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="M30 30l12 12"/><path d="M15 21l4 4 8-8"/></svg><h3>Pre-purchase Inspection</h3><p>Before you buy a vehicle</p><span class="svc-go">Book <span aria-hidden="true">→</span></span></a>
+        </div>
         <div class="center reveal"><a href="services.html" class="btn btn-outline">View All Services</a></div>
       </div>
     </section>
@@ -182,6 +203,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261213"></script>
+  <script src="../js/main.js?v=20261213c"></script>
 </body>
 </html>
