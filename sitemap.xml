@@ -60,4 +60,7 @@
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://exotikgarage.ca/rendez-vous.html"/>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://exotikgarage.ca/en/appointment.html"/>
   </url>
+  <url>
+    <loc>https://exotikgarage.ca/confidentialite.html</loc>
+  </url>
 </urlset>
