@@ -574,6 +574,12 @@
   booking.querySelectorAll('input[name="arrival"]').forEach((r) =>
     r.addEventListener("change", () => setMode(r.value)));
 
+  /* Reads a cookie (used for Meta's _fbp / _fbc). */
+  function readCookie(name) {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
   /* Submit */
   let sending = false;
   booking.addEventListener("submit", async (e) => {
@@ -641,7 +647,10 @@
       arrival: data.get("arrival"), date: data.get("date"),
       time: chosen ? chosen.dataset.hhmm : "", slot: chosen ? chosen.value : "",
       pickup: data.get("pickup"), waiting: data.get("waiting"),
-      website: data.get("website") // spam trap, empty for real visitors
+      website: data.get("website"), // spam trap, empty for real visitors
+      // Meta: the Pixel's browser cookies and this page, so the office app's server-side
+      // "Schedule" event can be tied to the ad click.
+      fbp: readCookie("_fbp"), fbc: readCookie("_fbc"), pageUrl: location.href
     };
     const submitBtn = booking.querySelector('button[type="submit"]');
     sending = true;
@@ -665,6 +674,10 @@
     if (typeof window.fbq === "function") {
       const opts = result.leadEventId ? { eventID: result.leadEventId } : undefined;
       window.fbq("track", "Lead", { content_name: "Rendez-vous", content_category: services, lang: LANG }, opts);
+      /* Every successful booking request is also a "Schedule" (the event to optimize ads on).
+         Same event id as the office app's server-side event, so Meta counts it once. */
+      const sOpts = result.scheduleEventId ? { eventID: result.scheduleEventId } : undefined;
+      window.fbq("track", "Schedule", { content_name: "Rendez-vous", content_category: services, lang: LANG }, sOpts);
     }
 
     const summary = document.getElementById("booking-summary");
